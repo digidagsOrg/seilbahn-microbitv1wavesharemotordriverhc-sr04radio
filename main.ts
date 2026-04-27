@@ -1,6 +1,6 @@
 radio.onReceivedNumber(function (receivedNumber) {
     // hole Seilbahn zurück
-    if (receivedNumber == 1 && angekommen == 0) {
+    if (receivedNumber == 1 && arrived == 0) {
         basic.showNumber(1)
         MotorDriver.MotorStop(Motor.A)
         basic.pause(500)
@@ -8,13 +8,13 @@ radio.onReceivedNumber(function (receivedNumber) {
     }
 })
 input.onButtonPressed(Button.A, function () {
-    angekommen = 0
+    arrived = 0
     basic.pause(100)
     MotorDriver.MotorRun(Motor.A, Dir.forward, 4)
 })
 let dictance = 0
-let angekommen = 0
-angekommen = 1
+let arrived = 0
+arrived = 1
 radio.setGroup(11)
 basic.showIcon(IconNames.Heart)
 basic.forever(function () {
@@ -29,8 +29,8 @@ basic.forever(function () {
     dictance = 34 * (pins.pulseIn(DigitalPin.P1, PulseValue.High) / 2000)
     serial.writeValue("distance", dictance)
     // Seilbahn wird erkannt
-    if (dictance < 5) {
-        angekommen = 1
+    if (dictance < 5 && arrived < 0) {
+        arrived = 1
         MotorDriver.MotorStop(Motor.A)
         basic.showNumber(0)
     }
